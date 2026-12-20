@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="tpmovies.Api/tpmovies.Api.csproj" />
+  <Project Path="tpmovies.Data/tpmovies.Data.csproj" />
+</Solution>
