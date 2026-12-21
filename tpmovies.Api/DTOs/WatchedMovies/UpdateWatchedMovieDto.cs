@@ -1,6 +1,4 @@
-using System.ComponentModel.DataAnnotations;
-
-public class UpdateMovieDto
+public class UpdateWatchedMovieDto
 {
     public int? Rating {get; set;}
     public string? Review {get; set;}
