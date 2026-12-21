@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-public class CreateMovieDto
+public class CreateWatchedMovieDto
 {
     [Required]
     public string ExternalMovieId {get; set;} = string.Empty;
