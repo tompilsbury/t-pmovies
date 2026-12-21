@@ -24,4 +24,16 @@ public class MoviesRepository: IMoviesRepository
         await _context.SaveChangesAsync();        
         return movie;
     }
+
+    public async Task<Movie> UpdateMovieAsync(Movie movie)
+    {
+        this._context.Movies.Update(movie);
+        await _context.SaveChangesAsync();
+        return movie;
+    }
+
+    public async Task DeleteMovieAsync(int id)
+    {
+        await this._context.Movies.Where(m => m.MovieId == id).ExecuteDeleteAsync();
+    }
 }

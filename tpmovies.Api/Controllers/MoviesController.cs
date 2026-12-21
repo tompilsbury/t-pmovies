@@ -59,4 +59,29 @@ public class MoviesController : ControllerBase
             return Conflict("A movie with this ExternalMovieId already exists.");
         }
     }
+
+    [HttpPut("{id}")]
+    public async Task<ActionResult<MovieDto>> UpdateMovie(int id, UpdateMovieDto movie)
+    {
+        Movie? movieEntity = await _moviesRepository.GetMovieByIdAsync(id);
+        if (movieEntity == null) return NotFound();
+        movieEntity.Rating = movie.Rating ?? movieEntity.Rating;
+        movieEntity.Review = movie.Review ?? movieEntity.Review;
+        await this._moviesRepository.UpdateMovieAsync(movieEntity);
+
+        return Ok(new MovieDto
+        {
+            MovieId = movieEntity.MovieId,
+            ExternalMovieId = movieEntity.ExternalMovieId,
+            Rating = movieEntity.Rating,
+            Review = movieEntity.Review
+        });
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<ActionResult> DeleteMovie(int id)
+    {
+        await this._moviesRepository.DeleteMovieAsync(id);
+        return NoContent();
+    }
 }
