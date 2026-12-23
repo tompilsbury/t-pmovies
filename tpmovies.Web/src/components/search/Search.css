@@ -1,0 +1,12 @@
+.search *{
+    margin-inline: 0.3rem;
+}
+
+.search input {
+    background-color: #f9d3e0;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-bottom: 2px solid #133269;
+    color: #133269;
+}
